@@ -35,10 +35,10 @@ static void append_row(const val &document, const val &table,
                        const std::string &label, const std::string &value) {
   val row = document.call<val>("createElement", val("tr"));
   val th = document.call<val>("createElement", val("th"));
-  th.set("textContent", val(label));
+  th.set("textContent", label);
   row.call<void>("appendChild", th);
   val td = document.call<val>("createElement", val("td"));
-  td.set("textContent", val(value));
+  td.set("textContent", value);
   row.call<void>("appendChild", td);
   table.call<void>("appendChild", row);
 }
@@ -51,24 +51,24 @@ static void run(uint32_t rects) {
   perf.call<void>("mark", val("emscripten-start"));
 
   val canvas = document.call<val>("createElement", val("canvas"));
-  canvas.set("width", val(400));
-  canvas.set("height", val(400));
+  canvas.set("width", 400);
+  canvas.set("height", 400);
   val ctx = canvas.call<val>("getContext", val("2d"));
-  ctx.set("fillStyle", val(std::string("seagreen")));
+  ctx.set("fillStyle", "seagreen");
 
   perf.call<void>("mark", val("draw-start"));
   uint32_t state = static_cast<uint32_t>(perf.call<double>("now"));
   for (uint32_t i = 0; i < rects; i++) {
     double x = rand_next(state) * (CANVAS_SIZE - RECT_SIZE);
     double y = rand_next(state) * (CANVAS_SIZE - RECT_SIZE);
-    ctx.call<void>("fillRect", val(x), val(y), val(RECT_SIZE), val(RECT_SIZE));
+    ctx.call<void>("fillRect", x, y, RECT_SIZE, RECT_SIZE);
   }
   perf.call<void>("mark", val("draw-end"));
   double ms = measure(perf, "draw", "draw-start", "draw-end");
   double us_per_call = ms * 1000.0 / static_cast<double>(rects);
 
   val heading = document.call<val>("createElement", val("h2"));
-  heading.set("textContent", val(std::string("Emscripten (C++)")));
+  heading.set("textContent", "Emscripten (C++)");
 
   val table = document.call<val>("createElement", val("table"));
   append_row(document, table, "rects", std::to_string(rects));

@@ -34,10 +34,10 @@ static void append_row(const val &document, const val &table,
                        const std::string &label, const std::string &value) {
   val row = document.call<val>("createElement", val("tr"));
   val th = document.call<val>("createElement", val("th"));
-  th.set("textContent", val(label));
+  th.set("textContent", label);
   row.call<void>("appendChild", th);
   val td = document.call<val>("createElement", val("td"));
-  td.set("textContent", val(value));
+  td.set("textContent", value);
   row.call<void>("appendChild", td);
   table.call<void>("appendChild", row);
 }
@@ -70,7 +70,7 @@ static void run(int depth, int num_children) {
   double us_per_node = (traverse_ms * 1000.0) / static_cast<double>(node_total);
 
   val heading = document.call<val>("createElement", val("h2"));
-  heading.set("textContent", val(std::string("Emscripten (C++, embind)")));
+  heading.set("textContent", "Emscripten (C++, embind)");
 
   val table = document.call<val>("createElement", val("table"));
   append_row(document, table, "nodes", std::to_string(node_total));

@@ -25,10 +25,10 @@ static void append_row(const val &document, const val &table,
                        const std::string &label, const std::string &value) {
   val row = document.call<val>("createElement", val("tr"));
   val th = document.call<val>("createElement", val("th"));
-  th.set("textContent", val(label));
+  th.set("textContent", label);
   row.call<void>("appendChild", th);
   val td = document.call<val>("createElement", val("td"));
-  td.set("textContent", val(value));
+  td.set("textContent", value);
   row.call<void>("appendChild", td);
   table.call<void>("appendChild", row);
 }
@@ -59,7 +59,7 @@ static void run(int elements, int iters) {
     for (val &el : els) {
       for (int j = 0; j < 4; j++) {
         el.call<void>("setAttribute", val(ATTRS[j]),
-                      val(std::to_string(i) + "-" + std::to_string(j)));
+                      std::to_string(i) + "-" + std::to_string(j));
       }
     }
   }
@@ -69,7 +69,7 @@ static void run(int elements, int iters) {
   double us_per = total_ms * 1000.0 / static_cast<double>(total_writes);
 
   val heading = document.call<val>("createElement", val("h2"));
-  heading.set("textContent", val(std::string("Emscripten (C++)")));
+  heading.set("textContent", "Emscripten (C++)");
 
   val table = document.call<val>("createElement", val("table"));
   append_row(document, table, "num calls", std::to_string(total_writes));

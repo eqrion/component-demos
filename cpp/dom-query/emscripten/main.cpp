@@ -26,7 +26,7 @@ static void append_row(const val &document, const val &table,
   val row = document.call<val>("createElement", val("tr"));
   for (const std::string &value : {c0, c1, c2, c3}) {
     val td = document.call<val>("createElement", val("td"));
-    td.set("textContent", val(value));
+    td.set("textContent", value);
     row.call<void>("appendChild", td);
   }
   table.call<void>("appendChild", row);
@@ -48,7 +48,7 @@ static void run(int num_elements, int iterations) {
   }
   for (const std::string &id : ids) {
     val item = document.call<val>("createElement", val("div"));
-    item.call<void>("setAttribute", val("id"), val(id));
+    item.call<void>("setAttribute", val("id"), id);
     item.call<void>("setAttribute", val("class"), val("emscripten-item"));
     container.call<void>("appendChild", item);
   }
@@ -60,7 +60,7 @@ static void run(int num_elements, int iterations) {
   perf.call<void>("mark", val("individual-start"));
   for (int i = 0; i < iterations; i++) {
     for (const std::string &id : ids) {
-      document.call<val>("getElementById", val(id));
+      document.call<val>("getElementById", id);
     }
   }
   perf.call<void>("mark", val("individual-end"));
@@ -77,14 +77,14 @@ static void run(int num_elements, int iterations) {
   double us_per_individual = individual_ms * 1000.0 / num_individual;
 
   val heading = document.call<val>("createElement", val("h2"));
-  heading.set("textContent", val(std::string("Emscripten (C++)")));
+  heading.set("textContent", "Emscripten (C++)");
 
   val table = document.call<val>("createElement", val("table"));
   val header = document.call<val>("createElement", val("tr"));
   for (const char *label :
        {"approach", "iterations", "total ms", "µs/element"}) {
     val th = document.call<val>("createElement", val("th"));
-    th.set("textContent", val(std::string(label)));
+    th.set("textContent", std::string(label));
     header.call<void>("appendChild", th);
   }
   table.call<void>("appendChild", header);

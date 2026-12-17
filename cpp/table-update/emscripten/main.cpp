@@ -27,7 +27,7 @@ static void append_row(const val &document, const val &table,
   val row = document.call<val>("createElement", val("tr"));
   for (const std::string &value : {c0, c1, c2, c3}) {
     val td = document.call<val>("createElement", val("td"));
-    td.set("textContent", val(value));
+    td.set("textContent", value);
     row.call<void>("appendChild", td);
   }
   table.call<void>("appendChild", row);
@@ -41,13 +41,13 @@ static void run(uint32_t row_count) {
   perf.call<void>("mark", val("emscripten-start"));
 
   val heading = document.call<val>("createElement", val("h2"));
-  heading.set("textContent", val(std::string("Emscripten (C++, embind)")));
+  heading.set("textContent", "Emscripten (C++, embind)");
   body.call<void>("appendChild", heading);
 
   val toggle = document.call<val>("createElement", val("details"));
   toggle.call<void>("setAttribute", val("style"), val("margin-bottom: 1rem"));
   val toggle_title = document.call<val>("createElement", val("summary"));
-  toggle_title.set("textContent", val(std::string("Result")));
+  toggle_title.set("textContent", "Result");
   toggle.call<void>("appendChild", toggle_title);
   body.call<void>("appendChild", toggle);
 
@@ -62,7 +62,7 @@ static void run(uint32_t row_count) {
   for (uint32_t i = 1; i <= row_count; i++) {
     val tr = document.call<val>("createElement", val("tr"));
     val td = document.call<val>("createElement", val("td"));
-    td.set("textContent", val("row " + std::to_string(i)));
+    td.set("textContent", "row " + std::to_string(i));
     tr.call<void>("appendChild", td);
     tbody.call<void>("appendChild", tr);
     rows.emplace_back(std::move(tr), std::move(td));
@@ -76,7 +76,7 @@ static void run(uint32_t row_count) {
     uint32_t i = idx + 1;
     if (i % 8 == 0) {
       auto &[tr, td] = rows[idx];
-      td.set("textContent", val("row " + std::to_string(i) + " (selected)"));
+      td.set("textContent", "row " + std::to_string(i) + " (selected)");
       tr.call<void>("setAttribute", val("data-selected"), val("data-selected"));
       updated++;
     }
@@ -102,7 +102,7 @@ static void run(uint32_t row_count) {
   for (const char *label :
        {"phase", "total ms", "µs/row", "µs/row touched (est.)"}) {
     val th = document.call<val>("createElement", val("th"));
-    th.set("textContent", val(std::string(label)));
+    th.set("textContent", std::string(label));
     header.call<void>("appendChild", th);
   }
   report.call<void>("appendChild", header);
