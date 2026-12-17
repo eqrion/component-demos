@@ -45,14 +45,14 @@ static Timing measure(const val &perf, uint32_t min_ms, F run) {
 
 static void checker(val ctx, uint32_t size, uint32_t checker_size,
                     const char *color1, const char *color2) {
-  ctx.set("fillStyle", val(std::string(color1)));
-  ctx.call<void>("fillRect", val(0), val(0), val(size), val(size));
-  ctx.set("fillStyle", val(std::string(color2)));
+  ctx.set("fillStyle", color1);
+  ctx.call<void>("fillRect", 0, 0, size, size);
+  ctx.set("fillStyle", color2);
   for (uint32_t x = 0; x < size / checker_size; x++) {
     for (uint32_t y = 0; y < size / checker_size; y++) {
       if ((x + y) % 2 == 0) {
-        ctx.call<void>("fillRect", val(x * checker_size), val(y * checker_size),
-                       val(checker_size), val(checker_size));
+        ctx.call<void>("fillRect", x * checker_size, y * checker_size,
+                       checker_size, checker_size);
       }
     }
   }
@@ -64,8 +64,8 @@ static void append_row(const val &document, const val &table,
                        const std::string &c3) {
   val row = document.call<val>("createElement", val("tr"));
   for (const std::string &value : {c0, c1, c2, c3}) {
-    val cell = document.call<val>("createElement", val(std::string(cell_tag)));
-    cell.set("textContent", val(value));
+    val cell = document.call<val>("createElement", val(cell_tag));
+    cell.set("textContent", value);
     row.call<void>("appendChild", cell);
   }
   table.call<void>("appendChild", row);
@@ -73,8 +73,8 @@ static void append_row(const val &document, const val &table,
 
 static val make_canvas(const val &document, uint32_t size) {
   val canvas = document.call<val>("createElement", val("canvas"));
-  canvas.set("width", val(size));
-  canvas.set("height", val(size));
+  canvas.set("width", size);
+  canvas.set("height", size);
   return canvas;
 }
 
@@ -86,7 +86,7 @@ static void run(uint32_t size, uint32_t min_ms) {
   perf.call<void>("mark", val("emscripten-start"));
 
   val heading = document.call<val>("createElement", val("h2"));
-  heading.set("textContent", val(std::string("Emscripten (C++)")));
+  heading.set("textContent", "Emscripten (C++)");
   body.call<void>("appendChild", heading);
 
   val wrapper = document.call<val>("createElement", val("div"));
@@ -110,8 +110,8 @@ static void run(uint32_t size, uint32_t min_ms) {
 
   Timing get = measure(perf, min_ms, [&](uint64_t reps) {
     for (uint64_t i = 0; i < reps; i++) {
-      val image_data = ctx1.call<val>("getImageData", val(MARGIN), val(MARGIN),
-                                      val(region), val(region));
+      val image_data =
+          ctx1.call<val>("getImageData", MARGIN, MARGIN, region, region);
       pixels =
           emscripten::convertJSArrayToNumberVector<uint8_t>(image_data["data"]);
     }
@@ -122,10 +122,10 @@ static void run(uint32_t size, uint32_t min_ms) {
   val ImageData = val::global("ImageData");
   Timing put = measure(perf, min_ms, [&](uint64_t reps) {
     for (uint64_t i = 0; i < reps; i++) {
-      val view(emscripten::typed_memory_view(pixels.size(), pixels.data()));
-      val clamped = Uint8ClampedArray.new_(view);
-      val image_data = ImageData.new_(clamped, val(region), val(region));
-      ctx2.call<void>("putImageData", image_data, val(MARGIN), val(MARGIN));
+      val clamped = Uint8ClampedArray.new_(
+          emscripten::typed_memory_view(pixels.size(), pixels.data()));
+      val image_data = ImageData.new_(clamped, region, region);
+      ctx2.call<void>("putImageData", image_data, MARGIN, MARGIN);
     }
   });
 

@@ -29,7 +29,7 @@ static void append_row(const val &document, const val &table,
   val row = document.call<val>("createElement", val("tr"));
   for (const std::string &value : {c0, c1, c2, c3, c4}) {
     val td = document.call<val>("createElement", val("td"));
-    td.set("textContent", val(value));
+    td.set("textContent", value);
     row.call<void>("appendChild", td);
   }
   table.call<void>("appendChild", row);
@@ -64,7 +64,7 @@ static void run(uint32_t min_ms_raw) {
   val el = document.call<val>("createElement", val("div"));
 
   val heading = document.call<val>("createElement", val("h2"));
-  heading.set("textContent", val(std::string("Emscripten (C++, embind)")));
+  heading.set("textContent", "Emscripten (C++, embind)");
 
   val table = document.call<val>("createElement", val("table"));
   append_row(document, table, "size", "set µs/call", "set MB/s",
@@ -80,7 +80,7 @@ static void run(uint32_t min_ms_raw) {
         perf, min_ms,
         [&](uint64_t reps) {
           for (uint64_t i = 0; i < reps; i++) {
-            el.set("textContent", val(value));
+            el.set("textContent", value);
           }
         },
         &set_ms);
